@@ -531,6 +531,20 @@ function session_cookie_name(): string
     return env_value('SESSION_COOKIE_NAME', 'portal_session') ?: 'portal_session';
 }
 
+function session_cookie_options(int $expires): array
+{
+    $isProd = strtolower(env_value('APP_ENV', '')) === 'production';
+    $proto = strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''));
+    $isHttps = $isProd || $proto === 'https' || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+    return [
+        'expires' => $expires,
+        'path' => '/',
+        'httponly' => true,
+        'samesite' => $isHttps ? 'None' : 'Lax',
+        'secure' => $isHttps,
+    ];
+}
+
 function create_user_session(string $userId): array
 {
     $token = bin2hex(random_bytes(32));
@@ -543,13 +557,7 @@ function create_user_session(string $userId): array
     $pdo->prepare('INSERT INTO user_sessions (token, user_id, csrf_token, expires_at) VALUES (?, ?, ?, ?)')
         ->execute([$token, $userId, $csrf, $expiresAt]);
 
-    setcookie(session_cookie_name(), $token, [
-        'expires' => time() + $ttl,
-        'path' => '/',
-        'httponly' => true,
-        'samesite' => 'Lax',
-        'secure' => false,
-    ]);
+    setcookie(session_cookie_name(), $token, session_cookie_options(time() + $ttl));
 
     return ['token' => $token, 'csrfToken' => $csrf];
 }
@@ -565,13 +573,7 @@ function clear_user_session(): void
             // Ignore cleanup failure
         }
     }
-    setcookie($cookieName, '', [
-        'expires' => time() - 3600,
-        'path' => '/',
-        'httponly' => true,
-        'samesite' => 'Lax',
-        'secure' => false,
-    ]);
+    setcookie($cookieName, '', session_cookie_options(time() - 3600));
 }
 
 function load_full_user_by_id(string $userId): ?array
