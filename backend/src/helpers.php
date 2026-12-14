@@ -894,29 +894,55 @@ function save_uploaded_file(string $fieldName, string $subFolder): array
         throw new ApiException(400, 'Uploaded file content does not match its extension.', [$fieldName => 'Invalid file format.']);
     }
 
-    $safeFolder = preg_replace('/[^a-zA-Z0-9_-]/', '', $subFolder) ?: 'files';
-    $destDir = upload_base_dir() . DIRECTORY_SEPARATOR . $safeFolder;
-    if (!is_dir($destDir)) {
-        mkdir($destDir, 0775, true);
+       $safeFolder = preg_replace('/[^a-zA-Z0-9_-]/', '', $subFolder) ?: 'files';
+    $storedName = uuid_v4() . '.' . $ext;
+    $relativePath = $safeFolder . '/' . $storedName;
+    $canonicalMime = $mime === 'image/pjpeg' ? 'image/jpeg' : $mime;
+
+    $bytes = @file_get_contents($tmpPath);
+    if ($bytes === false) {
+        if ($isPutTemp) {
+            @unlink($tmpPath);
+        }
+        throw new ApiException(500, 'Could not read the uploaded file.');
     }
 
-    $storedName = uuid_v4() . '.' . $ext;
-    $destPath = $destDir . DIRECTORY_SEPARATOR . $storedName;
-    $moved = $isPutTemp ? @rename($tmpPath, $destPath) : move_uploaded_file($tmpPath, $destPath);
-    if (!$moved && $isPutTemp) {
-        $moved = @copy($tmpPath, $destPath);
-        @unlink($tmpPath);
-    }
-    if (!$moved) {
+    try {
+        ensure_stored_files_table();
+        $stmt = db()->prepare('
+            INSERT INTO stored_files (storage_path, mime_type, file_size, content)
+            VALUES (?, ?, ?, ?)
+            ON DUPLICATE KEY UPDATE mime_type = VALUES(mime_type), file_size = VALUES(file_size), content = VALUES(content)
+        ');
+        $stmt->bindValue(1, $relativePath, PDO::PARAM_STR);
+        $stmt->bindValue(2, $canonicalMime, PDO::PARAM_STR);
+        $stmt->bindValue(3, $size, PDO::PARAM_INT);
+        $stmt->bindValue(4, $bytes, PDO::PARAM_LOB);
+        $stmt->execute();
+    } catch (Throwable $e) {
+        if ($isPutTemp) {
+            @unlink($tmpPath);
+        }
         throw new ApiException(500, 'Could not store the uploaded file.');
     }
 
-    $canonicalMime = $mime === 'image/pjpeg' ? 'image/jpeg' : $mime;
+    $destDir = upload_base_dir() . DIRECTORY_SEPARATOR . $safeFolder;
+    if (is_dir($destDir) || @mkdir($destDir, 0775, true)) {
+        $destPath = $destDir . DIRECTORY_SEPARATOR . $storedName;
+        $moved = $isPutTemp ? @rename($tmpPath, $destPath) : @move_uploaded_file($tmpPath, $destPath);
+        if (!$moved && $isPutTemp) {
+            @copy($tmpPath, $destPath);
+        }
+    }
+    if ($isPutTemp && is_file($tmpPath)) {
+        @unlink($tmpPath);
+    }
+
     return [
         'fileName' => $origName,
         'mimeType' => $canonicalMime,
         'fileSize' => $size,
-        'storagePath' => $safeFolder . '/' . $storedName,
+        'storagePath' => $relativePath,
     ];
 }
 
@@ -924,6 +950,13 @@ function delete_upload_file(?string $relativePath): void
 {
     if ($relativePath === null || $relativePath === '') {
         return;
+    }
+    $cleanPath = ltrim(str_replace(['..', '\\'], ['', '/'], $relativePath), '/');
+    try {
+        ensure_stored_files_table();
+        db()->prepare('DELETE FROM stored_files WHERE storage_path = ?')->execute([$cleanPath]);
+    } catch (Throwable $e) {
+        // Ignore DB cleanup failure
     }
     $full = resolve_upload_path($relativePath);
     if (is_file($full)) {
