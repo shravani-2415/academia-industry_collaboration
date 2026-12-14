@@ -101,14 +101,54 @@ function send_error(int $status, string $message, array $errors = []): never
     send_json($status, $payload);
 }
 
+function ensure_stored_files_table(): void
+{
+    static $ready = false;
+    if ($ready) {
+        return;
+    }
+    db()->exec("
+        CREATE TABLE IF NOT EXISTS stored_files (
+            storage_path VARCHAR(255) NOT NULL PRIMARY KEY,
+            mime_type VARCHAR(100) NOT NULL,
+            file_size INT UNSIGNED NOT NULL,
+            content MEDIUMBLOB NOT NULL,
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+    ");
+    $ready = true;
+}
+
 function send_stored_file(string $relativePath, string $downloadName, string $mimeType, bool $forceDownload = false): never
 {
+    $safeName = preg_replace('/[^A-Za-z0-9._-]/', '_', $downloadName) ?: 'document';
+    $disposition = $forceDownload ? 'attachment' : 'inline';
+    $cleanPath = ltrim(str_replace(['..', '\\'], ['', '/'], $relativePath), '/');
+
+    try {
+        ensure_stored_files_table();
+        $stmt = db()->prepare('SELECT content FROM stored_files WHERE storage_path = ? LIMIT 1');
+        $stmt->execute([$cleanPath]);
+        $row = $stmt->fetch();
+        if ($row && isset($row['content'])) {
+            $content = is_resource($row['content']) ? stream_get_contents($row['content']) : (string)$row['content'];
+            http_response_code(200);
+            header('Content-Type: ' . $mimeType);
+            header('Content-Disposition: ' . $disposition . '; filename="' . $safeName . '"');
+            header('Content-Length: ' . (string)strlen($content));
+            header('X-Content-Type-Options: nosniff');
+            header('Cache-Control: private, no-store');
+            echo $content;
+            exit;
+        }
+    } catch (Throwable $e) {
+        // Fall back to filesystem if not found in database
+    }
+
     $full = resolve_upload_path($relativePath);
     if (!is_file($full) || !is_readable($full)) {
         throw new ApiException(404, 'File not found on server.');
     }
-    $safeName = preg_replace('/[^A-Za-z0-9._-]/', '_', $downloadName) ?: 'document';
-    $disposition = $forceDownload ? 'attachment' : 'inline';
     http_response_code(200);
     header('Content-Type: ' . $mimeType);
     header('Content-Disposition: ' . $disposition . '; filename="' . $safeName . '"');
