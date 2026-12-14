@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Platform Admin Workspace Styles
+   Reuses tokens.css, base.css, components.css, auth.css, student.css,
+   company.css, and institute.css with strict responsive layout safety.
+   ========================================================================== */
+
+.admin-body .btn,
+.admin-body .status-pill,
+.admin-body .chip {
+  white-space: normal;
+  text-align: center;
+}
+
+.admin-filter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .admin-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .admin-filter-grid {
+    grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+  }
+}
+
+.admin-filter-grid--5 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .admin-filter-grid--5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .admin-filter-grid--5 {
+    grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
+  }
+}
+
+.admin-kpi-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 560px) {
+  .admin-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .admin-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.admin-report-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 780px) {
+  .admin-report-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.admin-role-report-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.admin-role-report-card--active {
+  border-color: var(--color-lavender-500);
+  box-shadow: 0 0 0 2px var(--color-lavender-100);
+}
+
+.admin-role-report-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.admin-role-filter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 560px) {
+  .admin-role-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.admin-report-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.admin-report-kpis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+@media (min-width: 540px) {
+  .admin-report-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 980px) {
+  .admin-report-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.admin-report-stat {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-subtle);
+  background-color: var(--color-surface);
+  min-width: 0;
+}
+
+.admin-report-stat--mint {
+  background-color: var(--color-mint-50);
+  border-color: var(--color-border-mint);
+}
+
+.admin-report-stat--lavender {
+  background-color: var(--color-lavender-50);
+  border-color: var(--color-lavender-200);
+}
+
+.admin-report-stat__label {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-1);
+}
+
+.admin-report-stat__value {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.admin-note-list {
+  margin: var(--space-2) 0 0 1.2rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.admin-formula-note {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  background-color: var(--color-lavender-50);
+  border: 1px solid var(--color-lavender-200);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.admin-permission-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.admin-code-tag {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-lavender-50);
+  border: 1px solid var(--color-lavender-200);
+  color: var(--color-text-primary);
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.admin-confirm-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.admin-confirm-summary {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-lavender-50);
+  border: 1px solid var(--color-lavender-200);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.admin-security-note {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-mint-50);
+  border: 1px solid var(--color-border-mint);
+  font-size: var(--text-xs);
+  color: var(--color-text-primary);
+}
+
+.admin-body .modal-dialog {
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+.admin-body .institute-table th,
+.admin-body .institute-table td {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-body *,
+  .admin-body *::before,
+  .admin-body *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

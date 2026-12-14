@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academia–Industry Collaboration Portal</title>
+  <meta
+    name="description"
+    content="A shared platform where students build career-ready skills, companies share opportunities, and institutions help connect the right people."
+  >
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/landing.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- 1. HEADER -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Academia–Industry Collaboration Portal home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19v15H6.5a2.5 2.5 0 0 0-2.5 2.5Z"/>
+            <path d="M8 7h7"/>
+            <path d="M8 11h5"/>
+            <path d="M6.5 17H19v5H6.5a2.5 2.5 0 0 1 0-5Z"/>
+          </svg>
+        </span>
+        <span class="brand__name">Academia–Industry Collaboration Portal</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a class="desktop-nav__link" href="#how-it-works">How It Works</a>
+        <a class="desktop-nav__link" href="#for-students">For Students</a>
+        <a class="desktop-nav__link" href="#for-faculty">For Faculty</a>
+        <a class="desktop-nav__link" href="#for-companies">For Companies</a>
+        <a class="desktop-nav__link" href="#for-institutions">For Institutions</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--secondary btn--sm" href="login.html">Log in</a>
+        <a class="btn btn--primary btn--sm" href="register.html">Register</a>
+      </div>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open navigation menu"
+      >
+        <svg class="menu-toggle__open-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="18" x2="20" y2="18"/>
+        </svg>
+        <svg class="menu-toggle__close-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <ul class="mobile-nav__list">
+        <li><a class="mobile-nav__link" href="#how-it-works">How It Works</a></li>
+        <li><a class="mobile-nav__link" href="#for-students">For Students</a></li>
+        <li><a class="mobile-nav__link" href="#for-faculty">For Faculty</a></li>
+        <li><a class="mobile-nav__link" href="#for-companies">For Companies</a></li>
+        <li><a class="mobile-nav__link" href="#for-institutions">For Institutions</a></li>
+      </ul>
+      <div class="mobile-nav__actions">
+        <a class="btn btn--secondary" href="login.html">Log in</a>
+        <a class="btn btn--primary" href="register.html">Register</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. HERO SECTION -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="hero__eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            Institution-guided academic &amp; industry portal
+          </span>
+
+          <h1 class="hero__title" id="hero-heading">Skills that connect. Futures that grow.</h1>
+
+          <p class="hero__description">
+            A shared platform where students build career-ready skills, companies share opportunities, and institutions help connect the right people.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="register.html">Register</a>
+            <a class="btn btn--secondary btn--lg" href="login.html">Log in</a>
+          </div>
+
+          <div class="notice-banner notice-banner--mint hero__note" role="note">
+            <svg class="notice-banner__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Company opportunities are reviewed by the institution before they are shown to students.</span>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <!-- Responsive calm illustration connecting Companies, Institution, Faculty, Students, and Shared Records -->
+          <div
+            class="hero-diagram"
+            role="img"
+            aria-label="Illustration showing companies, institutions, faculty, and students connected through the portal, with institutional review before student access"
+          >
+            <svg class="hero-diagram__bg" viewBox="0 0 520 390" preserveAspectRatio="none" aria-hidden="true">
+              <circle cx="130" cy="110" r="88" fill="#F2EDF8" opacity="0.85"/>
+              <circle cx="385" cy="275" r="92" fill="#EAF4EE" opacity="0.9"/>
+              <path d="M135 120 C195 120, 210 182, 260 192" fill="none" stroke="#B5A4CE" stroke-width="2" stroke-dasharray="5 4"/>
+              <path d="M385 120 C325 120, 310 182, 260 192" fill="none" stroke="#92C5AA" stroke-width="2"/>
+              <path d="M260 198 C210 208, 195 270, 135 270" fill="none" stroke="#92C5AA" stroke-width="2"/>
+              <path d="M260 198 C310 208, 325 270, 385 270" fill="none" stroke="#B5A4CE" stroke-width="2"/>
+            </svg>
+
+            <div class="hero-diagram__row hero-diagram__row--top">
+              <div class="diagram-node diagram-node--lavender">
+                <div class="diagram-node__top">
+                  <span class="diagram-node__icon diagram-node__icon--lavender" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 20V5h8v15M14 10h6v10M4 20h18"/>
+                    </svg>
+                  </span>
+                  <div class="diagram-node__text">
+                    <span class="diagram-node__title">Companies</span>
+                    <span class="diagram-node__subtitle">Submit roles &amp; training</span>
+                  </div>
+                </div>
+                <span class="diagram-node__pill diagram-node__pill--lavender">Submitted for review</span>
+              </div>
+
+              <div class="diagram-node diagram-node--mint">
+                <div class="diagram-node__top">
+                  <span class="diagram-node__icon diagram-node__icon--mint" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="5" width="16" height="10" rx="1"/>
+                      <path d="M8 15v4M16 15v4M9 9h6"/>
+                    </svg>
+                  </span>
+                  <div class="diagram-node__text">
+                    <span class="diagram-node__title">Faculty</span>
+                    <span class="diagram-node__subtitle">FDPs &amp; research</span>
+                  </div>
+                </div>
+                <span class="diagram-node__pill diagram-node__pill--mint">Industry collaboration</span>
+              </div>
+            </div>
+
+            <div class="hero-diagram__center">
+              <div class="diagram-node diagram-node--hub">
+                <div class="diagram-node__top">
+                  <span class="diagram-node__icon diagram-node__icon--mint" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3Z"/>
+                      <path d="m9.5 11.5 1.8 1.8 3.4-3.6"/>
+                    </svg>
+                  </span>
+                  <div class="diagram-node__text">
+                    <span class="diagram-node__title">Institution</span>
+                    <span class="diagram-node__subtitle">Review &amp; routing</span>
+                  </div>
+                </div>
+                <span class="diagram-node__pill diagram-node__pill--mint">Approved access only</span>
+              </div>
+            </div>
+
+            <div class="hero-diagram__row hero-diagram__row--bottom">
+              <div class="diagram-node diagram-node--mint">
+                <div class="diagram-node__top">
+                  <span class="diagram-node__icon diagram-node__icon--mint" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m12 5-9 4.5 9 4.5 9-4.5-9-4.5Zm-6 7v4.5c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2V12"/>
+                    </svg>
+                  </span>
+                  <div class="diagram-node__text">
+                    <span class="diagram-node__title">Students</span>
+                    <span class="diagram-node__subtitle">Certificate-backed skills</span>
+                  </div>
+                </div>
+                <span class="diagram-node__pill diagram-node__pill--mint">Apply to approved roles</span>
+              </div>
+
+              <div class="diagram-node diagram-node--lavender">
+                <div class="diagram-node__top">
+                  <span class="diagram-node__icon diagram-node__icon--lavender" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="5" y="4" width="14" height="16" rx="1"/>
+                      <path d="M8 9h8M8 13h8M8 17h5"/>
+                    </svg>
+                  </span>
+                  <div class="diagram-node__text">
+                    <span class="diagram-node__title">Shared Records</span>
+                    <span class="diagram-node__subtitle">Applications &amp; events</span>
+                  </div>
+                </div>
+                <span class="diagram-node__pill diagram-node__pill--lavender">Role-based visibility</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOW THE PLATFORM WORKS -->
+    <section class="landing-section landing-section--white" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container workflow-layout">
+        <div class="workflow-intro">
+          <div class="section-header">
+            <span class="section-eyebrow">Workflow</span>
+            <h2 class="section-title" id="how-heading">How the platform works</h2>
+            <p class="section-subtitle">
+              A connected sequence from profile setup and skill building to institutional review, applications, and progress tracking.
+            </p>
+          </div>
+
+          <aside class="approval-rule-card" aria-label="Opportunity approval rule">
+            <div class="approval-rule-card__header">
+              <span class="icon-box icon-box--mint" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </span>
+              <h3 class="approval-rule-card__title">Institutional review before student access</h3>
+            </div>
+            <p class="approval-rule-card__body">
+              Students see only active opportunities approved for student access by their institution. Pending, returned, rejected, expired, withdrawn, or faculty-only posts are not shown in student listings.
+            </p>
+          </aside>
+        </div>
+
+        <ol class="workflow-steps" aria-label="Platform workflow stages">
+          <li class="workflow-step">
+            <span class="icon-box icon-box--lavender workflow-step__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M19 8v6"/>
+                <path d="M22 11h-6"/>
+              </svg>
+            </span>
+            <div class="workflow-step__content">
+              <h3 class="workflow-step__title">Create a profile</h3>
+              <p class="workflow-step__desc">
+                Students, faculty, companies, and institution staff register with role-relevant details.
+              </p>
+            </div>
+          </li>
+
+          <li class="workflow-step">
+            <span class="icon-box icon-box--mint workflow-step__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="14" rx="2"/>
+                <path d="M8 21h8"/>
+                <path d="M12 18v3"/>
+                <path d="m9 11 2 2 4-4"/>
+              </svg>
+            </span>
+            <div class="workflow-step__content">
+              <h3 class="workflow-step__title">Build skills and opportunities</h3>
+              <p class="workflow-step__desc">
+                Students add skills with certificates. Companies submit jobs, internships, projects, and training programs.
+              </p>
+            </div>
+          </li>
+
+          <li class="workflow-step">
+            <span class="icon-box icon-box--lavender workflow-step__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </span>
+            <div class="workflow-step__content">
+              <h3 class="workflow-step__title">Review and connect</h3>
+              <p class="workflow-step__desc">
+                Institutions review company opportunities and select the intended student or faculty audience.
+              </p>
+            </div>
+          </li>
+
+          <li class="workflow-step">
+            <span class="icon-box icon-box--mint workflow-step__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <div class="workflow-step__content">
+              <h3 class="workflow-step__title">Apply and collaborate</h3>
+              <p class="workflow-step__desc">
+                Students and faculty explore approved opportunities, apply or register, and track updates. Companies manage applications and collaboration requests.
+              </p>
+            </div>
+          </li>
+
+          <li class="workflow-step">
+            <span class="icon-box icon-box--lavender workflow-step__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                <path d="M14 2v6h6"/>
+                <path d="M8 13h8"/>
+                <path d="M8 17h5"/>
+              </svg>
+            </span>
+            <div class="workflow-step__content">
+              <h3 class="workflow-step__title">Track progress</h3>
+              <p class="workflow-step__desc">
+                Relevant participants and institution staff follow applications, training, internships, events, and outcomes through shared records.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. ROLE OVERVIEW -->
+    <section class="landing-section landing-section--lavender" id="roles" aria-labelledby="roles-heading">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="section-eyebrow">Built for every participant</span>
+          <h2 class="section-title" id="roles-heading">Who the portal serves</h2>
+          <p class="section-subtitle">
+            Select your role when registering to access the tools, reviews, and records designed for your work.
+          </p>
+        </div>
+
+        <div class="roles-grid">
+          <article class="card role-card" id="for-students">
+            <div class="role-card__top">
+              <span class="icon-box icon-box--mint" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+              </span>
+              <div>
+                <h3 class="role-card__title">For Students</h3>
+              </div>
+              <p class="role-card__desc">
+                Build a profile, add certificate-backed skills, find institution-approved opportunities, apply, and track progress.
+              </p>
+            </div>
+            <div class="role-card__footer">
+              <button
+                type="button"
+                class="text-action"
+                data-role-modal="student"
+              >
+                <span>Explore student features</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="card role-card" id="for-faculty">
+            <div class="role-card__top">
+              <span class="icon-box icon-box--lavender" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                  <path d="M9 7h6"/>
+                  <path d="M9 11h6"/>
+                </svg>
+              </span>
+              <div>
+                <h3 class="role-card__title">For Faculty</h3>
+              </div>
+              <p class="role-card__desc">
+                Explore approved faculty internships, industrial training, FDPs, workshops, research, consultancy, and industry collaboration.
+              </p>
+            </div>
+            <div class="role-card__footer">
+              <button
+                type="button"
+                class="text-action"
+                data-role-modal="faculty"
+              >
+                <span>Explore faculty features</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="card role-card" id="for-companies">
+            <div class="role-card__top">
+              <span class="icon-box icon-box--lavender" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="11" height="18" rx="1"/>
+                  <path d="M14 9h6a1 1 0 0 1 1 1v11h-7"/>
+                  <path d="M7 7h3"/>
+                  <path d="M7 11h3"/>
+                  <path d="M7 15h3"/>
+                  <path d="M17 13h1"/>
+                  <path d="M17 17h1"/>
+                </svg>
+              </span>
+              <div>
+                <h3 class="role-card__title">For Companies</h3>
+              </div>
+              <p class="role-card__desc">
+                Submit jobs, internships, projects, and training programs for institutional review; manage applications; and collaborate with institutions and faculty.
+              </p>
+            </div>
+            <div class="role-card__footer">
+              <button
+                type="button"
+                class="text-action"
+                data-role-modal="company"
+              >
+                <span>Explore company features</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="card role-card" id="for-institutions">
+            <div class="role-card__top">
+              <span class="icon-box icon-box--mint" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21h18"/>
+                  <path d="M5 21V10"/>
+                  <path d="M9 21V10"/>
+                  <path d="M15 21V10"/>
+                  <path d="M19 21V10"/>
+                  <path d="M2 10l10-6 10 6z"/>
+                </svg>
+              </span>
+              <div>
+                <h3 class="role-card__title">For Institutions</h3>
+              </div>
+              <p class="role-card__desc">
+                Review and route opportunities, support students, coordinate company events, and monitor relevant application and collaboration progress.
+              </p>
+            </div>
+            <div class="role-card__footer">
+              <button
+                type="button"
+                class="text-action"
+                data-role-modal="institution"
+              >
+                <span>Explore institution features</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TRUST AND CLARITY SECTION -->
+    <section class="landing-section landing-section--white" id="trust-and-clarity" aria-labelledby="trust-heading">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="section-eyebrow">Operating principles</span>
+          <h2 class="section-title" id="trust-heading">Built around trust and clarity</h2>
+          <p class="section-subtitle">
+            Clear rules help students, faculty, companies, and institutions work together with confidence.
+          </p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-item trust-item--mint">
+            <span class="icon-box icon-box--mint" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <p class="trust-item__text">
+              Opportunities are shown to students only after institutional approval for student access.
+            </p>
+          </div>
+
+          <div class="trust-item trust-item--lavender">
+            <span class="icon-box icon-box--lavender" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"/>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+              </svg>
+            </span>
+            <p class="trust-item__text">
+              Student-added skills require an accompanying certificate.
+            </p>
+          </div>
+
+          <div class="trust-item trust-item--lavender">
+            <span class="icon-box icon-box--lavender" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                <line x1="7" y1="7" x2="7.01" y2="7"/>
+              </svg>
+            </span>
+            <p class="trust-item__text">
+              Paid training listings display their price and currency before registration.
+            </p>
+          </div>
+
+          <div class="trust-item trust-item--mint">
+            <span class="icon-box icon-box--mint" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <p class="trust-item__text">
+              Users see information relevant to their role and permissions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FINAL CALL TO ACTION -->
+    <section class="cta-section" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2 class="cta-panel__title" id="cta-heading">Ready to connect learning with opportunity?</h2>
+            <p class="cta-panel__desc">Create an account to get started, or log in to continue.</p>
+          </div>
+          <div class="cta-panel__actions">
+            <a class="btn btn--primary btn--lg" href="register.html">Register</a>
+            <a class="btn btn--secondary btn--lg" href="login.html">Log in</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand" href="#top">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19v15H6.5a2.5 2.5 0 0 0-2.5 2.5Z"/>
+              <path d="M8 7h7"/>
+              <path d="M8 11h5"/>
+              <path d="M6.5 17H19v5H6.5a2.5 2.5 0 0 1 0-5Z"/>
+            </svg>
+          </span>
+          <span class="brand__name">Academia–Industry Collaboration Portal</span>
+        </a>
+        <p class="site-footer__tagline">Connecting academic skills, approved industry opportunities, and institutional oversight.</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Footer navigation">
+        <a class="site-footer__link" href="#how-it-works">How It Works</a>
+        <a class="site-footer__link" href="#for-students">For Students</a>
+        <a class="site-footer__link" href="#for-faculty">For Faculty</a>
+        <a class="site-footer__link" href="#for-companies">For Companies</a>
+        <a class="site-footer__link" href="#for-institutions">For Institutions</a>
+        <a class="site-footer__link" href="register.html">Register</a>
+        <a class="site-footer__link" href="login.html">Log in</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Accessible Role Feature Details Dialog -->
+  <div
+    class="modal-backdrop"
+    id="role-modal-backdrop"
+    hidden
+    aria-hidden="true"
+  >
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="role-modal-title"
+      aria-describedby="role-modal-summary"
+      tabindex="-1"
+    >
+      <div class="modal-dialog__header">
+        <div class="modal-dialog__title-group">
+          <span class="icon-box icon-box--lavender" id="role-modal-icon" aria-hidden="true"></span>
+          <h2 class="modal-dialog__title" id="role-modal-title"></h2>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          id="role-modal-close"
+          aria-label="Close role overview"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <p id="role-modal-summary" class="role-card__desc"></p>
+      <ul class="modal-dialog__list" id="role-modal-list"></ul>
+
+      <div class="modal-dialog__footer">
+        <button type="button" class="btn btn--secondary" id="role-modal-dismiss">Close</button>
+        <a class="btn btn--primary" href="register.html">Register</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/main.js" defer></script>
+</body>
+</html>

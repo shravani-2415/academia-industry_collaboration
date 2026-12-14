@@ -1,0 +1,9 @@
+{
+  "name": "academia-collaboration-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PHP and MySQL API backend for the Academia-Industry Collaboration Portal.",
+  "scripts": {
+    "dev": "node bin/dev.js"
+  }
+}

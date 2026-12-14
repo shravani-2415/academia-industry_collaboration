@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Academia–Industry Collaboration Portal — Design System Tokens
+   Reusable across public landing, registration, login, and role portals.
+   ========================================================================== */
+
+:root {
+  /* Palette — Soft Pastel & Accessible Plum / Forest Accents */
+  --color-lavender-50: #F8F5FC;
+  --color-lavender-100: #F2EDF8; /* Faint lavender */
+  --color-lavender-200: #E5DCF1;
+  --color-lavender-300: #D0C0E4;
+
+  --color-mint-50: #F4FAF6;
+  --color-mint-100: #EAF4EE; /* Pale milky mint green */
+  --color-mint-200: #D4E8DC;
+  --color-mint-300: #B5D7C3;
+
+  --color-surface-white: #FFFFFF;
+  --color-surface-warm: #FCFBFE;
+  --color-border-subtle: #E3DCEB;
+  --color-border-mint: #CEE2D6;
+
+  /* Text */
+  --color-text-primary: #302B3A;   /* Dark plum / charcoal */
+  --color-text-secondary: #625B6B; /* Accessible muted gray-purple (>= 5.8:1 on #FFFFFF and >= 5.0:1 on #F2EDF8) */
+  --color-text-muted: #6F6878;     /* Muted gray-purple (>= 4.7:1 on #FFFFFF and #F2EDF8) */
+
+  /* Brand Actions — Accessible Deep Purple & Deep Forest Green */
+  --color-primary: #5B3E8C;        /* 8.3:1 on #FFFFFF */
+  --color-primary-hover: #4A3175;
+  --color-primary-active: #3B255F;
+  --color-primary-soft: #EFE9F8;
+
+  --color-accent-green: #236B4E;   /* 6.4:1 on #FFFFFF, 5.7:1 on #EAF4EE */
+  --color-accent-green-hover: #1B553E;
+  --color-accent-green-active: #144230;
+  --color-accent-green-soft: #E2F1E8;
+
+  /* Semantic Feedback */
+  --color-error: #A62B3A;
+  --color-error-bg: #FDF2F4;
+  --color-error-border: #EAC4CA;
+  --color-success: #1E6346;
+  --color-success-bg: #EAF4EE;
+  --color-info-bg: #F2EDF8;
+
+  /* Focus Ring */
+  --color-focus-ring: #5B3E8C;
+  --focus-ring-offset: 2px;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --text-xs: 0.8125rem;   /* 13px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 2rem;       /* 32px */
+  --text-4xl: 2.625rem;   /* 42px */
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Radii — Rounded, Restrained */
+  --radius-sm: 0.375rem;  /* 6px */
+  --radius-md: 0.625rem;  /* 10px */
+  --radius-lg: 0.875rem;  /* 14px */
+  --radius-xl: 1.25rem;   /* 20px */
+  --radius-pill: 9999px;
+
+  /* Subtle, Restrained Shadows */
+  --shadow-xs: 0 1px 2px rgba(48, 43, 58, 0.04);
+  --shadow-sm: 0 2px 8px rgba(48, 43, 58, 0.05);
+  --shadow-md: 0 8px 24px rgba(48, 43, 58, 0.07);
+
+  /* Layout */
+  --container-max: 72rem; /* 1152px */
+  --header-height: 4.5rem;
+
+  /* Motion */
+  --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
