@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Digital Portfolio — Academia–Industry Collaboration Portal</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/auth.css">
+  <link rel="stylesheet" href="styles/student.css">
+</head>
+<body class="student-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19v15H6.5a2.5 2.5 0 0 0-2.5 2.5Z"/>
+            <path d="M8 7h7"/>
+            <path d="M8 11h5"/>
+            <path d="M6.5 17H19v5H6.5a2.5 2.5 0 0 1 0-5Z"/>
+          </svg>
+        </span>
+        <span class="brand__name">Academia–Industry Collaboration Portal</span>
+      </a>
+      <div class="header-actions--compact">
+        <a class="btn btn--secondary btn--sm" href="index.html">Portal home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main" id="main-content">
+    <div class="container" style="max-width: 60rem;">
+      <div id="shared-portfolio-root" aria-live="polite">
+        <div class="panel loading-box">Loading shared student portfolio...</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="scripts/api-client.js" defer></script>
+  <script src="scripts/portfolio.js" defer></script>
+</body>
+</html>

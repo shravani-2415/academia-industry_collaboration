@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Workspace — Academia–Industry Collaboration Portal</title>
+  <meta
+    name="description"
+    content="Student Workspace for managing skills, certificates, approved opportunities, applications, training, internships, events, and your digital portfolio."
+  >
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/auth.css">
+  <link rel="stylesheet" href="styles/student.css">
+</head>
+<body class="student-body">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container student-header__inner">
+      <div class="student-header__left">
+        <button
+          type="button"
+          class="menu-toggle student-nav-toggle"
+          id="student-drawer-toggle"
+          aria-expanded="false"
+          aria-controls="student-mobile-drawer"
+          aria-label="Open student navigation"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+        </button>
+
+        <a class="brand" href="#/overview">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19v15H6.5a2.5 2.5 0 0 0-2.5 2.5Z"/>
+              <path d="M8 7h7"/>
+              <path d="M8 11h5"/>
+              <path d="M6.5 17H19v5H6.5a2.5 2.5 0 0 1 0-5Z"/>
+            </svg>
+          </span>
+          <span class="brand__name">Academia–Industry Collaboration Portal</span>
+        </a>
+      </div>
+
+      <div class="student-header__right">
+        <button
+          type="button"
+          class="icon-btn"
+          id="header-notifications-btn"
+          aria-label="Open notifications"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+          </svg>
+          <span class="badge-count" id="header-unread-badge" hidden>0</span>
+        </button>
+
+        <div class="account-menu">
+          <button
+            type="button"
+            class="account-menu__trigger"
+            id="account-menu-btn"
+            aria-expanded="false"
+            aria-controls="account-menu-panel"
+            aria-label="Student account menu"
+          >
+            <span class="account-menu__avatar" id="header-avatar" aria-hidden="true">S</span>
+            <span class="account-menu__name" id="header-student-name">Student</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+
+          <div class="account-menu__panel" id="account-menu-panel" hidden>
+            <div class="account-menu__meta">
+              <strong id="menu-student-name">Student</strong>
+              <span id="menu-student-email"></span>
+              <span id="menu-student-inst"></span>
+              <div style="margin-top: 0.35rem;">
+                <span class="status-pill status-pill--pending" id="menu-verification-pill">Loading</span>
+              </div>
+            </div>
+            <div class="account-menu__actions">
+              <button type="button" class="account-menu__item" data-nav="profile">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M20 21a8 8 0 0 0-16 0"/>
+                </svg>
+                <span>My Profile</span>
+              </button>
+              <button type="button" class="account-menu__item" data-nav="portfolio">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <path d="M7 9h10"/>
+                  <path d="M7 13h6"/>
+                </svg>
+                <span>Digital Portfolio</span>
+              </button>
+              <button type="button" class="account-menu__item" data-nav="account-settings">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <span>Account Settings</span>
+              </button>
+              <button type="button" class="account-menu__item" id="logout-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                  <polyline points="16 17 21 12 16 7"/>
+                  <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                <span>Log out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace-layout">
+    <!-- Persistent Desktop Navigation -->
+    <aside class="sidebar-nav" aria-label="Student workspace navigation">
+      <div class="sidebar-nav__section-label">Student Workspace</div>
+      <nav aria-label="Student sections">
+        <ul class="nav-list" id="desktop-nav-list"></ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="workspace-main" id="main-content">
+      <nav class="breadcrumbs" id="student-breadcrumbs" aria-label="Breadcrumb"></nav>
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-header__title" id="page-title">Student Overview</h1>
+          <p class="page-header__subtitle" id="page-subtitle">Loading your Student Workspace...</p>
+        </div>
+        <div id="page-header-actions"></div>
+      </div>
+
+      <div class="notice-banner notice-banner--lavender" id="verification-gate-banner" hidden></div>
+      <div class="auth-alert auth-alert--error" id="student-error-banner" role="alert" hidden></div>
+      <div class="auth-alert auth-alert--success" id="student-success-banner" role="status" hidden></div>
+
+      <div id="student-view-root" aria-live="polite">
+        <div class="panel loading-box">Loading workspace data...</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Responsive Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="student-mobile-drawer" hidden aria-hidden="true">
+    <div
+      class="drawer-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      tabindex="-1"
+    >
+      <div class="drawer-panel__header">
+        <strong id="drawer-title">Student Navigation</strong>
+        <button type="button" class="modal-close" id="drawer-close-btn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <nav aria-label="Mobile student sections">
+        <ul class="nav-list" id="mobile-nav-list"></ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Reusable Accessible Student Dialog -->
+  <div class="modal-backdrop" id="student-modal-backdrop" hidden aria-hidden="true">
+    <div
+      class="modal-dialog modal-dialog--wide"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="student-modal-title"
+      tabindex="-1"
+    >
+      <div class="modal-dialog__header">
+        <h2 class="modal-dialog__title" id="student-modal-title">Details</h2>
+        <button type="button" class="modal-close" id="student-modal-close" aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="student-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="scripts/api-client.js" defer></script>
+  <script src="shared/validation.js" defer></script>
+  <script src="shared/account-settings.js" defer></script>
+  <script src="scripts/student.js" defer></script>
+</body>
+</html>

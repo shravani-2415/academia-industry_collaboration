@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — Academia–Industry Collaboration Portal</title>
+  <meta
+    name="description"
+    content="Sign in to the Academia–Industry Collaboration Portal."
+  >
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/auth.css">
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19v15H6.5a2.5 2.5 0 0 0-2.5 2.5Z"/>
+            <path d="M8 7h7"/>
+            <path d="M8 11h5"/>
+            <path d="M6.5 17H19v5H6.5a2.5 2.5 0 0 1 0-5Z"/>
+          </svg>
+        </span>
+        <span class="brand__name">Academia–Industry Collaboration Portal</span>
+      </a>
+
+      <div class="header-actions--compact">
+        <a class="btn btn--ghost btn--sm" href="index.html">Back to overview</a>
+        <a class="btn btn--primary btn--sm" href="register.html">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main" id="main-content">
+    <div class="container">
+      <div class="auth-shell auth-shell--narrow">
+        <div class="auth-card">
+          <div class="auth-card__header">
+            <h1 class="auth-card__title" id="auth-card-title" tabindex="-1">Log in</h1>
+            <p class="auth-card__subtitle" id="auth-card-subtitle">
+              Sign in with your verified portal email to open your role workspace.
+            </p>
+          </div>
+
+          <div class="auth-alert auth-alert--error" id="login-error-banner" role="alert" hidden></div>
+          <div class="auth-alert auth-alert--success" id="login-success-banner" role="status" hidden></div>
+
+          <form class="auth-form" id="login-form" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="login-email">
+                Email address <span class="form-label__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="form-input"
+                id="login-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                aria-describedby="login-email-error"
+              >
+              <span class="form-error" id="login-email-error" hidden></span>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="login-password">
+                Password <span class="form-label__required" aria-hidden="true">*</span>
+              </label>
+              <div class="password-wrap">
+                <input
+                  class="form-input"
+                  id="login-password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                  aria-describedby="login-password-error"
+                >
+                <button type="button" class="password-toggle" id="login-password-toggle" aria-pressed="false">Show</button>
+              </div>
+              <span class="form-error" id="login-password-error" hidden></span>
+            </div>
+
+            <div class="auth-actions-row">
+              <button type="button" class="text-action" id="forgot-password-link">Forgot password?</button>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--lg" style="width: 100%;">Log in</button>
+          </form>
+
+          <form class="auth-form" id="forgot-password-form" novalidate hidden>
+            <div class="form-field">
+              <label class="form-label" for="forgot-email">
+                Registered email address <span class="form-label__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                class="form-input"
+                id="forgot-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                aria-describedby="forgot-email-error"
+              >
+              <span class="form-error" id="forgot-email-error" hidden></span>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--lg" style="width: 100%;" id="forgot-submit-btn">Send reset link</button>
+            <div class="auth-actions-row">
+              <button type="button" class="text-action" id="forgot-back-link">Back to Log in</button>
+            </div>
+          </form>
+
+          <form class="auth-form" id="reset-password-form" novalidate hidden>
+            <div class="form-field">
+              <label class="form-label" for="reset-new-password">
+                New password <span class="form-label__required" aria-hidden="true">*</span>
+              </label>
+              <div class="password-wrap">
+                <input
+                  class="form-input"
+                  id="reset-new-password"
+                  name="newPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  required
+                  aria-describedby="reset-new-password-error"
+                >
+                <button type="button" class="password-toggle" id="reset-new-password-toggle" aria-pressed="false">Show</button>
+              </div>
+              <span class="form-hint">Minimum 8 characters with both letters and at least one number.</span>
+              <span class="form-error" id="reset-new-password-error" hidden></span>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="reset-confirm-password">
+                Confirm new password <span class="form-label__required" aria-hidden="true">*</span>
+              </label>
+              <div class="password-wrap">
+                <input
+                  class="form-input"
+                  id="reset-confirm-password"
+                  name="confirmPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  required
+                  aria-describedby="reset-confirm-password-error"
+                >
+                <button type="button" class="password-toggle" id="reset-confirm-password-toggle" aria-pressed="false">Show</button>
+              </div>
+              <span class="form-error" id="reset-confirm-password-error" hidden></span>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--lg" style="width: 100%;" id="reset-submit-btn">Reset password</button>
+            <div class="auth-actions-row">
+              <button type="button" class="text-action" id="reset-back-link">Back to Log in</button>
+            </div>
+          </form>
+
+          <div class="auth-panel" id="verify-email-panel" hidden>
+            <p class="item-card__subtitle" id="verify-email-status-text">Verifying your new email address...</p>
+            <div class="auth-actions-row" style="margin-top: var(--space-5);">
+              <button type="button" class="btn btn--primary btn--md" id="verify-email-login-btn">Continue to Log in</button>
+            </div>
+          </div>
+
+          <div class="auth-card__footer" id="auth-card-footer">
+            <span>New to the portal?</span>
+            <a class="text-action" href="register.html">Create an account</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="scripts/api-client.js" defer></script>
+  <script src="scripts/login.js" defer></script>
+</body>
+</html>

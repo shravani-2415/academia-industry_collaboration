@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace — Academia–Industry Collaboration Portal</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/auth.css">
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19v15H6.5a2.5 2.5 0 0 0-2.5 2.5Z"/>
+            <path d="M8 7h7"/>
+            <path d="M8 11h5"/>
+            <path d="M6.5 17H19v5H6.5a2.5 2.5 0 0 1 0-5Z"/>
+          </svg>
+        </span>
+        <span class="brand__name">Academia–Industry Collaboration Portal</span>
+      </a>
+
+      <div class="header-actions--compact">
+        <a class="btn btn--ghost btn--sm" href="index.html">Public overview</a>
+        <button type="button" class="btn btn--secondary btn--sm" id="logout-btn">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main" id="main-content">
+    <div class="container">
+      <div class="portal-shell">
+        <section class="auth-card" aria-labelledby="account-heading">
+          <div class="portal-summary-bar">
+            <div>
+              <h1 class="auth-card__title" id="account-heading">Account workspace</h1>
+              <p class="auth-card__subtitle" id="account-subtitle">Loading your account...</p>
+            </div>
+            <span class="status-pill status-pill--pending" id="account-status-pill" aria-live="polite">Loading</span>
+          </div>
+
+          <div class="auth-alert auth-alert--error" id="portal-error-banner" role="alert" hidden></div>
+          <div class="auth-alert auth-alert--success" id="portal-success-banner" role="status" hidden></div>
+
+          <div id="account-details" class="queue-item__meta" style="margin-top: var(--space-5);"></div>
+        </section>
+
+        <!-- Focused Verification Queue (Visible only to Platform Admin or Verified Institute Staff) -->
+        <section class="auth-card" id="verification-section" aria-labelledby="queue-heading" hidden>
+          <div class="queue-toolbar">
+            <div>
+              <h2 class="auth-card__title" style="font-size: var(--text-xl);" id="queue-heading">Verification queue</h2>
+              <p class="auth-card__subtitle" id="queue-subtitle"></p>
+            </div>
+            <button type="button" class="btn btn--primary btn--sm" id="bulk-verify-btn" hidden>
+              Verify selected roster matches
+            </button>
+          </div>
+
+          <div class="notice-banner notice-banner--lavender" id="integration-notice" style="margin-bottom: var(--space-5);" hidden></div>
+
+          <div class="queue-list" id="queue-list"></div>
+        </section>
+
+        <!-- Verification Decision History -->
+        <section class="auth-card" id="history-section" aria-labelledby="history-heading" hidden>
+          <h2 class="auth-card__title" style="font-size: var(--text-xl); margin-bottom: var(--space-4);" id="history-heading">
+            Verification decision history
+          </h2>
+          <ul class="history-list" id="history-list"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="scripts/api-client.js" defer></script>
+  <script src="scripts/portal.js" defer></script>
+</body>
+</html>

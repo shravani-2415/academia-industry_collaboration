@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — Academia–Industry Collaboration Portal</title>
+  <meta
+    name="description"
+    content="Select your role and create an account on the Academia–Industry Collaboration Portal."
+  >
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/auth.css">
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19v15H6.5a2.5 2.5 0 0 0-2.5 2.5Z"/>
+            <path d="M8 7h7"/>
+            <path d="M8 11h5"/>
+            <path d="M6.5 17H19v5H6.5a2.5 2.5 0 0 1 0-5Z"/>
+          </svg>
+        </span>
+        <span class="brand__name">Academia–Industry Collaboration Portal</span>
+      </a>
+
+      <div class="header-actions--compact">
+        <a class="btn btn--ghost btn--sm" href="index.html">Back to overview</a>
+        <a class="btn btn--secondary btn--sm" href="login.html">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main" id="main-content">
+    <div class="container">
+      <div class="auth-shell">
+        <div class="auth-card">
+          <div class="auth-card__header">
+            <h1 class="auth-card__title" id="register-heading">Create your account</h1>
+            <p class="auth-card__subtitle" id="register-subtitle">
+              Choose your role first so we can ask for the identity and affiliation details needed for your workspace.
+            </p>
+          </div>
+
+          <div class="auth-alert auth-alert--error" id="register-error-banner" role="alert" hidden></div>
+
+          <!-- Step 1: Role Selection -->
+          <section class="auth-panel" id="step-role-select" aria-labelledby="role-select-legend">
+            <h2 class="sr-only" id="role-select-legend">Select your role</h2>
+
+            <div class="role-selector-grid" role="radiogroup" aria-labelledby="role-select-legend">
+              <button
+                type="button"
+                class="role-option"
+                role="radio"
+                aria-checked="false"
+                data-role="student"
+              >
+                <span class="icon-box icon-box--mint" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                  </svg>
+                </span>
+                <span class="role-option__title">Student</span>
+                <span class="role-option__desc">Build a profile, upload skill certificates, and apply to institution-approved opportunities.</span>
+              </button>
+
+              <button
+                type="button"
+                class="role-option"
+                role="radio"
+                aria-checked="false"
+                data-role="faculty"
+              >
+                <span class="icon-box icon-box--lavender" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                    <path d="M9 7h6"/>
+                    <path d="M9 11h6"/>
+                  </svg>
+                </span>
+                <span class="role-option__title">Faculty member</span>
+                <span class="role-option__desc">Explore approved faculty training, FDPs, workshops, research, and industry collaboration.</span>
+              </button>
+
+              <button
+                type="button"
+                class="role-option"
+                role="radio"
+                aria-checked="false"
+                data-role="company"
+              >
+                <span class="icon-box icon-box--lavender" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="11" height="18" rx="1"/>
+                    <path d="M14 9h6a1 1 0 0 1 1 1v11h-7"/>
+                    <path d="M7 7h3"/>
+                    <path d="M7 11h3"/>
+                  </svg>
+                </span>
+                <span class="role-option__title">Company recruiter</span>
+                <span class="role-option__desc">Submit jobs, internships, projects, and training for institutional review and manage applicants.</span>
+              </button>
+
+              <button
+                type="button"
+                class="role-option"
+                role="radio"
+                aria-checked="false"
+                data-role="institution"
+              >
+                <span class="icon-box icon-box--mint" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18"/>
+                    <path d="M5 21V10"/>
+                    <path d="M9 21V10"/>
+                    <path d="M15 21V10"/>
+                    <path d="M19 21V10"/>
+                    <path d="M2 10l10-6 10 6z"/>
+                  </svg>
+                </span>
+                <span class="role-option__title">Institution staff</span>
+                <span class="role-option__desc">Review company posts, route approved listings, coordinate events, and monitor outcomes.</span>
+              </button>
+            </div>
+
+            <div class="notice-banner notice-banner--lavender" style="margin-bottom: var(--space-6);">
+              <svg class="notice-banner__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+              <span>Accounts and affiliations are verified before granting role-specific access. Platform administrator accounts are provisioned separately and are not available through public registration.</span>
+            </div>
+
+            <div class="auth-actions-row">
+              <a class="btn btn--ghost" href="index.html">Back to home</a>
+              <button type="button" class="btn btn--primary" id="continue-to-details">Continue</button>
+            </div>
+          </section>
+
+          <!-- Step 2: Role-Specific Registration Form -->
+          <section class="auth-panel" id="step-role-details" aria-labelledby="selected-role-label" hidden>
+            <div class="selected-role-bar">
+              <span class="selected-role-bar__label" id="selected-role-label">
+                Registering as: <strong id="selected-role-name"></strong>
+              </span>
+              <button type="button" class="text-action" id="change-role-btn">Change role</button>
+            </div>
+
+            <form class="auth-form" id="register-form" novalidate>
+              <div class="form-grid form-grid--2col" id="role-fields-container"></div>
+
+              <div class="form-grid form-grid--2col">
+                <div class="form-field">
+                  <label class="form-label" for="reg-password">
+                    Password <span class="form-label__required" aria-hidden="true">*</span>
+                  </label>
+                  <div class="password-wrap">
+                    <input
+                      class="form-input"
+                      id="reg-password"
+                      name="password"
+                      type="password"
+                      autocomplete="new-password"
+                      required
+                      minlength="8"
+                      aria-describedby="reg-password-hint reg-password-error"
+                    >
+                    <button type="button" class="password-toggle" data-toggle-password="reg-password" aria-pressed="false">Show</button>
+                  </div>
+                  <span class="form-hint" id="reg-password-hint">Use at least 8 characters.</span>
+                  <span class="form-error" id="reg-password-error" hidden></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="reg-password-confirm">
+                    Confirm password <span class="form-label__required" aria-hidden="true">*</span>
+                  </label>
+                  <div class="password-wrap">
+                    <input
+                      class="form-input"
+                      id="reg-password-confirm"
+                      name="passwordConfirm"
+                      type="password"
+                      autocomplete="new-password"
+                      required
+                      aria-describedby="reg-password-confirm-error"
+                    >
+                    <button type="button" class="password-toggle" data-toggle-password="reg-password-confirm" aria-pressed="false">Show</button>
+                  </div>
+                  <span class="form-error" id="reg-password-confirm-error" hidden></span>
+                </div>
+              </div>
+
+              <div class="auth-actions-row">
+                <button type="button" class="btn btn--secondary" id="back-to-role-btn">Back</button>
+                <button type="submit" class="btn btn--primary">Submit registration</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Step 3: Confirmation -->
+          <section class="auth-panel" id="step-confirmation" aria-labelledby="confirmation-heading" hidden>
+            <div class="auth-alert auth-alert--success">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2);">
+                <strong id="confirmation-heading">Registration submitted</strong>
+                <span class="status-pill status-pill--pending" id="confirmation-status-badge">Pending verification</span>
+              </div>
+              <p id="confirmation-message" style="margin: var(--space-2) 0 0;"></p>
+            </div>
+            <div class="notice-banner notice-banner--lavender" id="student-onboarding-guide" style="margin-bottom: var(--space-5);" hidden>
+              <div>
+                <strong>Next steps for your Student Workspace</strong>
+                <p style="margin: var(--space-2) 0 var(--space-2);">
+                  Sign in now to complete your student profile while your institution reviews your affiliation:
+                </p>
+                <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                  <li><strong>Institutional tracking:</strong> Institution, department, course/program, study year, and roll or enrollment number are used to verify your affiliation and route student-approved opportunities.</li>
+                  <li><strong>Opportunity matching:</strong> Your interests, career preferences, and certificate-backed skills are compared with opportunity requirements.</li>
+                  <li><strong>Eligibility checks:</strong> Your department, study year, academic details, and uploaded documents are checked against each opportunity’s mandatory requirements before you apply.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="notice-banner notice-banner--lavender" id="faculty-onboarding-guide" style="margin-bottom: var(--space-5);" hidden>
+              <div>
+                <strong>Next steps for your Faculty Workspace</strong>
+                <p style="margin: var(--space-2) 0 var(--space-2);">
+                  Sign in now to complete your professional faculty profile while your institution reviews your affiliation:
+                </p>
+                <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                  <li><strong>Professional profile:</strong> Add your areas of expertise, subjects and emerging technologies, and collaboration interests (FDPs, industrial training, research, consultancy, mentorship, or live projects).</li>
+                  <li><strong>Approved programs:</strong> Once your institution verifies your affiliation, you can apply to faculty-approved opportunities, register for FDPs and training, and join coordinated events.</li>
+                  <li><strong>Bidirectional collaboration:</strong> Initiate collaboration proposals with verified companies and respond to industry requests.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="notice-banner notice-banner--lavender" id="company-onboarding-guide" style="margin-bottom: var(--space-5);" hidden>
+              <div>
+                <strong>Next steps for your Company Workspace</strong>
+                <p style="margin: var(--space-2) 0 var(--space-2);">
+                  Sign in now to complete your company profile while the Platform Admin verifies your organization:
+                </p>
+                <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                  <li><strong>Complete your Company Profile:</strong> Add your industry, headquarters or operating location, website, and business overview so institutions recognize your organization.</li>
+                  <li><strong>Institutional review before publication:</strong> Every opportunity and training program you submit must be reviewed and approved by the relevant institution before it becomes visible to students or faculty.</li>
+                  <li><strong>Manage recruitment &amp; collaborations:</strong> Once verified, review candidate applications, manage training capacity, respond to institution event requests, and initiate faculty collaborations.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="notice-banner notice-banner--lavender" id="institution-onboarding-guide" style="margin-bottom: var(--space-5);" hidden>
+              <div>
+                <strong>Next steps for your Institute Workspace</strong>
+                <p style="margin: var(--space-2) 0 var(--space-2);">
+                  Your institution account starts in <strong>Pending verification</strong> until reviewed by the Platform Admin:
+                </p>
+                <ul style="margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                  <li><strong>Platform Admin verification:</strong> Typing an institution name does not automatically verify affiliation; the Platform Admin confirms your institution before student, faculty, or company workflows unlock.</li>
+                  <li><strong>Opportunity review &amp; routing:</strong> Once verified, review company posts, approve and route them to the right student or faculty groups, or return/reject with recorded feedback.</li>
+                  <li><strong>Placement, faculty &amp; event coordination:</strong> Monitor student applications and internships, view faculty collaborations, and send event requests to verified companies.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="auth-actions-row">
+              <a class="btn btn--secondary" href="index.html">Return to landing page</a>
+              <a class="btn btn--primary" href="login.html">Go to Log in</a>
+            </div>
+          </section>
+
+          <div class="auth-card__footer">
+            <span>Already have an account?</span>
+            <a class="text-action" href="login.html">Log in to your account</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="scripts/api-client.js" defer></script>
+  <script src="shared/validation.js" defer></script>
+  <script src="scripts/register.js" defer></script>
+</body>
+</html>
