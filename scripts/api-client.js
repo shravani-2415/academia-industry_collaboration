@@ -4,10 +4,12 @@
 
 (() => {
   const metaBase = document.querySelector('meta[name="portal-api-base"]');
-  const defaultBackendOrigin =
-    window.location.hostname === "localhost"
-      ? "http://localhost:8000"
-      : "http://127.0.0.1:8000";
+  const isLocalHost =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1";
+  const defaultBackendOrigin = isLocalHost
+    ? `http://${window.location.hostname}:8000`
+    : "https://academia-industry-collaboration.onrender.com";
   const configuredBase = (
     window.PORTAL_API_BASE ||
     (metaBase ? metaBase.getAttribute("content") : "") ||
