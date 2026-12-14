@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://academia-industry-collaboration.onrender.com/api/:path*"
+    }
+  ]
+}
