@@ -481,7 +481,7 @@ function student_update_profile(): never
 
     $isVerified = ($u['verification_status'] ?? '') === 'Verified';
     $canEditRoll = !$isVerified && array_key_exists('enrollmentNumber', $body);
-    $rollVal = (string)($u['enrollment_number'] ?? '');
+    $rollVal = (string)($u['student_enrollment_number'] ?? '');
     if ($canEditRoll) {
         $rollCheck = validate_roll_number($body['enrollmentNumber'] ?? '');
         if (!$rollCheck['valid']) $errors['enrollmentNumber'] = $rollCheck['error'];
@@ -543,7 +543,7 @@ function student_update_profile(): never
         throw new ApiException(400, 'Please fix the highlighted profile fields.', $errors);
     }
 
-    if ($canEditRoll && $rollVal !== (string)($u['enrollment_number'] ?? '')) {
+    if ($canEditRoll && $rollVal !== (string)($u['student_enrollment_number'] ?? '')) {
         $dupRoll = db()->prepare('SELECT user_id FROM student_profiles WHERE institution_id = ? AND enrollment_number = ? AND user_id != ? LIMIT 1');
         $dupRoll->execute([$u['institution_id'], $rollVal, $u['id']]);
         if ($dupRoll->fetch()) {
