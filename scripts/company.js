@@ -2637,13 +2637,13 @@
 
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
-                   const mCheck = V.validatePersonName(fMentor.input.value, "Company mentor name");
-          if (!mCheck.valid) {
-            applyFieldErrors(form, { mentorName: mCheck.error }, "eng-");
-            showError(mCheck.error);
+                            const noteVal = fNote.input.value.trim();
+          if (decision !== "Accepted" && noteVal.length < 5) {
+            applyFieldErrors(form, { note: "Provide an explanation or clarification note (min 5 characters)." }, "ev-resp-");
+            showError("Provide an explanation or clarification note (min 5 characters).");
             return;
           }
-          applyFieldErrors(form, {}, "eng-");
+          applyFieldErrors(form, {}, "ev-resp-");
           btn.disabled = true;
           try {
             const res = await apiFetch(`/api/company/events/${encodeURIComponent(ev.id)}/respond`, {
