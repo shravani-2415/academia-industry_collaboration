@@ -278,6 +278,7 @@ function company_fetch_applications(string $companyId, ?string $opportunityId = 
 
 function company_format_event_request(array $row): array
 {
+    $targetDepts = json_arr($row['target_departments_json'] ?? null);
     return [
         'id' => $row['id'],
         'institutionId' => $row['institution_id'],
@@ -289,20 +290,26 @@ function company_format_event_request(array $row): array
         'topic' => $row['topic'],
         'eventDate' => $row['event_date'],
         'eventTime' => $row['event_time'],
+        'startTime' => $row['event_time'],
         'timezone' => $row['timezone'],
         'venueOrMode' => $row['venue_or_mode'],
+        'deliveryMode' => $row['venue_or_mode'],
         'locationOrLink' => $row['location_or_link'] ?? '',
+        'venueOrAccess' => $row['location_or_link'] ?? '',
         'intendedAudience' => $row['intended_audience'],
-        'targetDepartments' => json_arr($row['target_departments_json'] ?? null),
+        'targetDepartments' => $targetDepts,
+        'audience' => $targetDepts,
         'expectedParticipants' => (int)$row['expected_participants'],
         'capacity' => $row['capacity'] !== null ? (int)$row['capacity'] : (int)$row['expected_participants'],
         'registrationDeadline' => $row['registration_deadline'],
         'description' => $row['description'],
         'facilitiesNeeds' => $row['facilities_needs'] ?? '',
+        'facilitiesRequired' => $row['facilities_needs'] ?? '',
         'coordinatorName' => $row['coordinator_name'],
         'coordinatorEmail' => $row['coordinator_email'],
         'coordinatorPhone' => $row['coordinator_phone'],
         'responseStatus' => $row['response_status'],
+        'requestStatus' => $row['response_status'],
         'companyResponseNote' => $row['company_response_note'] ?? '',
         'clarificationNote' => $row['clarification_note'] ?? '',
         'respondedAt' => to_iso($row['responded_at']),
@@ -317,7 +324,6 @@ function company_format_event_request(array $row): array
         'createdAt' => to_iso($row['created_at']),
     ];
 }
-
 function company_overview(): never
 {
     $ctx = require_role('company', false, false);
